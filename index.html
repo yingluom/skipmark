@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkipMark — AI 广告段落标注助手</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>SkipMark</h1>
+    <p class="tagline">粘贴带时间戳的字幕，AI 圈出疑似广告/赞助段，你逐条确认后导出跳段格式。</p>
+    <p class="privacy">字幕文本只用于当次分析，不上传存储、不自动提交社区。导出后由你自己提交。</p>
+  </header>
+
+  <section class="card">
+    <label for="bv">视频 BV 号（可选）</label>
+    <input id="bv" placeholder="BVxxxxxxxxxx" autocomplete="off">
+    <label for="input">带时间戳的字幕文本</label>
+    <textarea id="input" rows="10" placeholder="00:05:40 这里插一句，感谢品牌爸爸的赞助&#10;00:05:47 用我的专属链接下单还能再减五十&#10;00:06:30 好，回到正题"></textarea>
+    <div class="row">
+      <button id="sample" type="button">填入示例</button>
+      <button id="analyze" type="button" class="primary">分析广告段</button>
+    </div>
+    <details>
+      <summary>AI 模式（可选）：填入自己的 Nebius Token Factory key</summary>
+      <p class="hint">不填则使用本地规则引擎，完全离线。key 只存在当前页面内存里，刷新即消失，不会保存。
+      模型跑在 Nebius 开源模型上（Qwen3-235B）。</p>
+      <input id="apikey" type="password" placeholder="Nebius API key（可选）" autocomplete="off">
+    </details>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="card" id="results-card" hidden>
+    <h2>候选段落</h2>
+    <p class="hint">逐条确认：取消勾选即拒绝，起止秒可直接改。置信度低的段落请重点核对。</p>
+    <div id="results"></div>
+    <h3>导出 JSON</h3>
+    <textarea id="export-json" rows="6" readonly></textarea>
+    <div class="row"><button id="copy-json" type="button">复制 JSON</button></div>
+    <h3>导出文本</h3>
+    <textarea id="export-text" rows="3" readonly></textarea>
+    <div class="row"><button id="copy-text" type="button">复制文本</button></div>
+  </section>
+
+  <footer>
+    <p>SkipMark · Merry Shipmas 2026 参赛作品 · 导出格式与空降助手社区片段兼容（只读兼容，不写回社区）</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
